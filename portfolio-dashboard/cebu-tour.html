@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cebu Educational Tour stories, day summaries, and folder-organized photo gallery by Beverly Faith P. Carisma." />
+  <title>Cebu Educational Tour · Beverly Faith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/cebu-tour.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to tour memories</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Beverly Faith Portfolio Home">
+        Beverly Faith
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html#projects" class="nav-link">Projects</a>
+        <a href="./cebu-tour.html" class="nav-link is-active">Cebu Tour</a>
+        <a href="./about-me.html" class="nav-link">About Me</a>
+        <a href="./index.html#contact" class="nav-link">Contacts</a>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="./index.html#projects" class="btn btn-primary btn-sm">View Projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="tour-hero" aria-labelledby="tour-title">
+      <div class="container">
+        <div class="tour-hero-card" id="tour-intro-card">
+          <div>
+            <p class="section-kicker kicker-peach">Educational Tour Journal · Iloilo to Cebu</p>
+            <h1 id="tour-title" class="hero-title">
+              Our BSIT Cebu Educational Tour
+            </h1>
+            <p class="hero-subtitle" id="tour-intro-text" style="margin-bottom:0.85rem;"></p>
+
+            <div class="tour-hero-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="start-slideshow-btn">Play Slideshow</button>
+              <button type="button" class="btn btn-peach btn-sm" id="edit-intro-btn">Edit Overview</button>
+            </div>
+            <div id="intro-editor-slot"></div>
+          </div>
+
+          <aside class="tour-stats-grid" id="tour-stats-grid" aria-label="Gallery summary">
+            <!-- Populated dynamically -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Tour days filter and folder chapters">
+      <div class="tour-controls-shell">
+        <div class="tour-controls-top">
+          <div class="filter-pills" id="day-filter-pills" role="group" aria-label="Filter tour by day">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="search-box">
+            <label for="tour-search" class="sr-only">Search days, folders, or stories</label>
+            <input type="search" id="tour-search" class="search-input" placeholder="Search folders or stories..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="tour-controls-bottom">
+          <div class="tour-utility-group">
+            <div class="view-toggle-group" role="group" aria-label="Gallery view mode">
+              <button type="button" class="view-toggle-btn is-active" data-view-mode="grid">Folder View</button>
+              <button type="button" class="view-toggle-btn" data-view-mode="slideshow">Slideshow Mode</button>
+            </div>
+            <button type="button" class="fav-filter-btn" id="fav-filter-btn" aria-pressed="false">
+              ♥ Favorites (<span id="fav-count-label">0</span>)
+            </button>
+          </div>
+
+          <div class="tour-utility-group" id="folder-collapse-controls">
+            <button type="button" class="btn-mini" id="expand-all-btn">Expand All Folders</button>
+            <button type="button" class="btn-mini btn-mini-ghost" id="collapse-all-btn">Collapse All</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="slideshow-container" hidden></div>
+
+      <div class="day-chapters" id="day-chapters">
+        <div class="day-chapter">Loading your Cebu tour folders...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Cebu Educational Tour Journal · Beverly Faith P. Carisma</p>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./about-me.html">About Me</a>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightbox-backdrop" hidden aria-hidden="true">
+    <div class="lightbox-dialog" id="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" tabindex="-1">
+      <header class="lightbox-head">
+        <div>
+          <p class="modal-kicker" id="lightbox-location" style="margin:0;"></p>
+          <h2 id="lightbox-title" style="margin:0; font-family:var(--font-display); font-size:1.15rem;">Photo Memory</h2>
+        </div>
+        <div class="lightbox-head-actions">
+          <button type="button" class="btn-mini" id="lightbox-fav-btn">♥ Favorite</button>
+          <button type="button" class="btn-mini btn-mini-ghost" id="lightbox-zoom-btn">Zoom</button>
+          <button type="button" class="modal-close" id="lightbox-close" aria-label="Close photo viewer">✕</button>
+        </div>
+      </header>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+        <img id="lightbox-img" src="" alt="" referrerPolicy="no-referrer" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+      </div>
+
+      <div class="lightbox-strip" id="lightbox-strip" aria-label="Photo thumbnails"></div>
+
+      <div class="lightbox-footer">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; flex-wrap:wrap;">
+          <p id="lightbox-story" style="margin:0; font-size:0.93rem; color:var(--ink-secondary); white-space:pre-line;"></p>
+          <button type="button" class="btn-mini" id="lightbox-edit-btn">Edit Caption</button>
+        </div>
+        <div id="lightbox-editor-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour-toast" id="tour-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module">
+    import { escapeHtml } from './src/utils/dom.js';
+
+    const LOCAL_STORIES_KEY = 'bf_cebu_tour_stories_v1';
+    const LOCAL_FAVS_KEY = 'bf_cebu_tour_favorites_v1';
+
+    const DEFAULT_DAY_SUMMARIES = {
+      intro: {
+        title: 'Our BSIT Cebu Educational Tour',
+        story: 'A six-day educational journey from Iloilo to Cebu filled with tech company visits, university tours, scenic viewpoints, museum walks, and shared meals with classmates. Filter by day, jump to any folder, or play the slideshow to revisit every stop.',
+      },
+      'day:Day 0': {
+        title: 'Day 0 · Departure from Iloilo',
+        story: 'Day 0 marked the exciting kickoff of our educational tour. We gathered together at school before setting off from Iloilo toward Cebu, carrying our luggage, excitement, and anticipation for the week ahead.',
+      },
+      'day:Day 1': {
+        title: 'Day 1 · Arrival, Seminar & TOPS Cebu',
+        story: 'Our first full day in Cebu started on the tour bus heading to an insightful seminar at Sarosa Hotel. As evening fell, we headed up to TOPS Cebu to enjoy the cool breeze and panoramic city lights.',
+      },
+      'day:Day 2': {
+        title: 'Day 2 · Industry Visits & Heritage',
+        story: 'A packed industry and culture day! We toured NG KHAI, Smart, and Teleperformance to see real-world IT and telecom operations up close, paused at a historic Cebu monument, and enjoyed a hearty buffet meal at Cabalen.',
+      },
+      'day:Day 3': {
+        title: 'Day 3 · Campus, Tech Studios & Feasts',
+        story: 'We visited UP Cebu, explored creative tech workplaces at Fizzbuzz and Emotoons, and celebrated the day with unforgettable group feasts at Ding Qua Qua and Vikings.',
+      },
+      'day:Day 4': {
+        title: 'Day 4 · Hotel Mornings, Museum & Going Home',
+        story: 'After relaxing at our hotel, we spent time exploring exhibits and heritage artifacts at the museum before packing up and making our trip back from Cebu to Iloilo.',
+      },
+      'day:Day 5': {
+        title: 'Day 5 · Homecoming & Reflections',
+        story: 'Wrapping up our educational tour back home—grateful for the friendships, industry insights, and memories captured across every folder from Day 0 to Day 5.',
+      },
+    };
+
+    const ACCENTS = ['lavender', 'peach', 'blush', 'sage', 'sky', 'butter'];
+
+    let tourData = null;
+    let activeDay = 'all';
+    let searchQuery = '';
+    let favoritesOnly = false;
+    let viewMode = 'grid'; // 'grid' | 'slideshow'
+    let editingKey = null;
+    let collapsedFolders = new Set();
+    let favorites = new Set(loadJsonStorage(LOCAL_FAVS_KEY, []));
+
+    let flatPhotos = [];
+    let currentLightboxIdx = -1;
+    let lastFocusedEl = null;
+
+    let slideIndex = 0;
+    let slidePlaying = false;
+    let slideTimer = null;
+
+    function loadJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJsonStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('tour-toast');
+      toast.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2400);
+    }
+
+    async function fetchTour() {
+      const localStories = loadJsonStorage(LOCAL_STORIES_KEY, {});
+      try {
+        const res = await fetch('/api/apps/cebu_tour');
+        if (!res.ok) throw new Error('Tour endpoint unavailable');
+        const data = await res.json();
+        data.stories = { ...DEFAULT_DAY_SUMMARIES, ...(data.stories || {}), ...localStories };
+        return data;
+      } catch {
+        return { days: [], stories: { ...DEFAULT_DAY_SUMMARIES, ...localStories }, stats: { days: 0, stops: 0, photos: 0, videos: 0 } };
+      }
+    }
+
+    async function saveStory(storyKey, title, story) {
+      const localStories = loadJsonStorage(LOCAL_STORIES_KEY, {});
+      localStories[storyKey] = { story_key: storyKey, title, story };
+      saveJsonStorage(LOCAL_STORIES_KEY, localStories);
+
+      if (tourData) {
+        tourData.stories[storyKey] = { story_key: storyKey, title, story };
+      }
+
+      try {
+        const res = await fetch('/api/apps/cebu_tour/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'save_story', storyKey, title, story }),
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          tourData = payload.state;
+          tourData.stories = { ...DEFAULT_DAY_SUMMARIES, ...(tourData.stories || {}), ...localStories };
+        }
+      } catch {
+        // LocalStorage fallback already saved cleanly
+      }
+
+      editingKey = null;
+      render();
+      showToast('Memory saved!');
+    }
+
+    function toggleFavorite(mediaKey) {
+      if (favorites.has(mediaKey)) {
+        favorites.delete(mediaKey);
+        showToast('Removed from favorites');
+      } else {
+        favorites.add(mediaKey);
+        showToast('Added to favorites ♥');
+      }
+      saveJsonStorage(LOCAL_FAVS_KEY, Array.from(favorites));
+      render();
+      if (!document.getElementById('lightbox-backdrop').hidden) {
+        renderLightbox(false);
+      }
+    }
+
+    function getStory(key, fallbackTitle = '', fallbackStory = '') {
+      const entry = tourData?.stories?.[key] || DEFAULT_DAY_SUMMARIES[key];
+      return {
+        title: entry?.title || fallbackTitle,
+        story: entry?.story || fallbackStory,
+        hasCustom: Boolean(entry?.story),
+      };
+    }
+
+    function renderEditor(storyKey, currentTitle, currentStory, { showTitle = true, placeholder = 'Write your summary or memory...' } = {}) {
+      return `
+        <form class="story-editor" data-story-form="${escapeHtml(storyKey)}">
+          ${showTitle
+            ? `<input type="text" name="title" value="${escapeHtml(currentTitle)}" placeholder="Title" />`
+            : `<input type="hidden" name="title" value="${escapeHtml(currentTitle)}" />`}
+          <textarea name="story" placeholder="${escapeHtml(placeholder)}">${escapeHtml(currentStory)}</textarea>
+          <div class="story-editor-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-cancel-edit>Cancel</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function getVisibleDays() {
+      const q = searchQuery.trim().toLowerCase();
+      return (tourData?.days || [])
+        .filter((d) => activeDay === 'all' || d.dayName === activeDay)
+        .map((day) => {
+          const dayStory = getStory(day.key, day.dayName, '');
+          const dayMatchesQuery =
+            !q ||
+            day.dayName.toLowerCase().includes(q) ||
+            dayStory.title.toLowerCase().includes(q) ||
+            dayStory.story.toLowerCase().includes(q);
+
+          const filteredStops = day.stops
+            .map((stop) => {
+              const stopStory = getStory(stop.key, stop.name, '');
+              const stopMatches =
+                dayMatchesQuery ||
+                stop.name.toLowerCase().includes(q) ||
+                stopStory.story.toLowerCase().includes(q);
+
+              const filteredMedia = stop.media.filter((m) => {
+                if (favoritesOnly && !favorites.has(m.key)) return false;
+                if (!q) return true;
+                const cap = getStory(m.key, '', '').story.toLowerCase();
+                return stopMatches || cap.includes(q);
+              });
+
+              if (filteredMedia.length === 0) return null;
+              return { ...stop, media: filteredMedia };
+            })
+            .filter(Boolean);
+
+          if (filteredStops.length === 0) return null;
+          return { ...day, stops: filteredStops };
+        })
+        .filter(Boolean);
+    }
+
+    function collectVisiblePhotos(visibleDays) {
+      const list = [];
+      for (const day of visibleDays) {
+        for (const stop of day.stops) {
+          for (const m of stop.media) {
+            if (m.type === 'image') {
+              list.push({ ...m, dayName: day.dayName, stopName: stop.name });
+            }
+          }
+        }
+      }
+      return list;
+    }
+
+    function renderIntro() {
+      const intro = getStory('intro', DEFAULT_DAY_SUMMARIES.intro.title, DEFAULT_DAY_SUMMARIES.intro.story);
+      document.getElementById('tour-title').textContent = intro.title;
+      document.getElementById('tour-intro-text').textContent = intro.story;
+
+      const slot = document.getElementById('intro-editor-slot');
+      slot.innerHTML =
+        editingKey === 'intro'
+          ? renderEditor('intro', intro.title, intro.story, {
+              showTitle: true,
+              placeholder: 'Write an overview of your Cebu educational tour...',
+            })
+          : '';
+
+      const { stats } = tourData;
+      document.getElementById('tour-stats-grid').innerHTML = `
+        <div class="tour-stat-tile"><span>Tour Days</span><strong>${stats.days}</strong></div>
+        <div class="tour-stat-tile"><span>Folders</span><strong>${stats.stops}</strong></div>
+        <div class="tour-stat-tile"><span>Photos</span><strong>${stats.photos}</strong></div>
+        <div class="tour-stat-tile"><span>Favorites</span><strong>${favorites.size}</strong></div>
+      `;
+
+      document.getElementById('fav-count-label').textContent = String(favorites.size);
+      const favBtn = document.getElementById('fav-filter-btn');
+      favBtn.classList.toggle('is-active', favoritesOnly);
+      favBtn.setAttribute('aria-pressed', String(favoritesOnly));
+    }
+
+    function renderFilters() {
+      const pills = [
+        { id: 'all', label: `All Days (${tourData.days.length})` },
+        ...tourData.days.map((d) => ({
+          id: d.dayName,
+          label: `${d.dayName} (${d.stops.reduce((sum, s) => sum + s.media.length, 0)})`,
+        })),
+      ];
+
+      document.getElementById('day-filter-pills').innerHTML = pills
+        .map(
+          (p) => `
+          <button
+            type="button"
+            class="filter-btn ${activeDay === p.id ? 'is-active' : ''}"
+            data-day-filter="${escapeHtml(p.id)}"
+            aria-pressed="${String(activeDay === p.id)}"
+          >
+            ${escapeHtml(p.label)}
+          </button>`
+        )
+        .join('');
+
+      document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.viewMode === viewMode);
+      });
+
+      document.getElementById('folder-collapse-controls').hidden = viewMode !== 'grid';
+    }
+
+    function stopSlideshowTimer() {
+      slidePlaying = false;
+      clearInterval(slideTimer);
+      slideTimer = null;
+    }
+
+    function renderSlideshow(photos) {
+      const host = document.getElementById('slideshow-container');
+      if (viewMode !== 'slideshow') {
+        stopSlideshowTimer();
+        host.hidden = true;
+        host.innerHTML = '';
+        return;
+      }
+
+      host.hidden = false;
+      if (photos.length === 0) {
+        stopSlideshowTimer();
+        host.innerHTML = '<div class="empty-state">No photos match the current filter for slideshow mode.</div>';
+        return;
+      }
+
+      if (slideIndex >= photos.length) slideIndex = 0;
+      if (slideIndex < 0) slideIndex = photos.length - 1;
+      const item = photos[slideIndex];
+      const cap = getStory(item.key, `${item.dayName} · ${item.stopName}`, '');
+      const pct = Math.round(((slideIndex + 1) / photos.length) * 100);
+      const isFav = favorites.has(item.key);
+
+      host.innerHTML = `
+        <section class="slideshow-stage" aria-label="Interactive Tour Slideshow">
+          <div class="slideshow-header">
+            <div class="slideshow-meta">
+              <strong>${escapeHtml(item.dayName)}</strong>
+              <span aria-hidden="true">·</span>
+              <span>Folder: ${escapeHtml(item.stopName)}</span>
+              <span aria-hidden="true">·</span>
+              <span style="font-variant-numeric:tabular-nums;">${slideIndex + 1} / ${photos.length}</span>
+            </div>
+            <div class="tour-utility-group">
+              <button type="button" class="btn-mini" id="slide-prev-btn">‹ Previous</button>
+              <button type="button" class="btn btn-primary btn-sm" id="slide-play-btn">${slidePlaying ? 'Pause' : 'Auto Play'}</button>
+              <button type="button" class="btn-mini" id="slide-next-btn">Next ›</button>
+            </div>
+          </div>
+
+          <div class="slideshow-viewport">
+            <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.dayName)} - ${escapeHtml(item.stopName)}" referrerPolicy="no-referrer" />
+          </div>
+
+          <div class="slideshow-progress-track" aria-hidden="true">
+            <div class="slideshow-progress-fill" style="width:${pct}%"></div>
+          </div>
+
+          <div class="slideshow-footer">
+            <p style="margin:0; color:var(--ink-secondary); font-size:0.94rem;">
+              ${escapeHtml(cap.story || `${item.dayName} — ${item.stopName}`)}
+            </p>
+            <div class="tour-utility-group">
+              <button type="button" class="btn-mini ${isFav ? 'btn-soft' : ''}" data-toggle-fav="${escapeHtml(item.key)}">
+                ${isFav ? '♥ Favorited' : '♡ Favorite'}
+              </button>
+              <button type="button" class="btn-mini btn-mini-ghost" data-open-photo="${slideIndex}">
+                Open Lightbox
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderChapters(visibleDays) {
+      const chaptersEl = document.getElementById('day-chapters');
+      if (viewMode === 'slideshow') {
+        chaptersEl.hidden = true;
+        return;
+      }
+      chaptersEl.hidden = false;
+
+      if (visibleDays.length === 0) {
+        chaptersEl.innerHTML =
+          '<div class="empty-state">No photos or folders matched your filter. Try clearing your search or turning off Favorites Only.</div>';
+        return;
+      }
+
+      let photoCursor = 0;
+
+      chaptersEl.innerHTML = visibleDays
+        .map((day, idx) => {
+          const accent = ACCENTS[idx % ACCENTS.length];
+          const dayInfo = getStory(day.key, day.dayName, 'Click "Edit Summary" to write a summary for this day.');
+          const totalItems = day.stops.reduce((sum, s) => sum + s.media.length, 0);
+
+          const routeChips = day.stops
+            .map(
+              (s, sIdx) => `
+                ${sIdx > 0 ? '<span class="route-arrow" aria-hidden="true">→</span>' : ''}
+                <button type="button" class="route-folder-btn" data-jump-stop="${escapeHtml(s.key)}">
+                  ${escapeHtml(s.name)} (${s.media.length})
+                </button>`
+            )
+            .join('');
+
+          const stopsHtml = day.stops
+            .map((stop) => {
+              const isCollapsed = collapsedFolders.has(stop.key);
+              const stopInfo = getStory(stop.key, stop.name, '');
+
+              const mediaHtml = stop.media
+                .map((m) => {
+                  const mediaStory = getStory(m.key, stop.name, '');
+                  if (m.type === 'video') {
+                    return `
+                      <figure class="media-card">
+                        <video class="media-video" controls preload="metadata" src="${escapeHtml(m.url)}"></video>
+                        <figcaption class="media-caption">
+                          <span class="media-caption-text">${escapeHtml(mediaStory.story || 'Video clip')}</span>
+                          <span>Video</span>
+                        </figcaption>
+                      </figure>
+                    `;
+                  }
+
+                  const photoIndex = photoCursor++;
+                  const isFav = favorites.has(m.key);
+
+                  return `
+                    <figure class="media-card">
+                      <div class="media-thumb-wrap">
+                        <button
+                          type="button"
+                          class="media-thumb-btn"
+                          data-open-photo="${photoIndex}"
+                          aria-label="View photo from ${escapeHtml(day.dayName)} folder ${escapeHtml(stop.name)}"
+                        >
+                          <img src="${escapeHtml(m.url)}" alt="${escapeHtml(day.dayName)} - ${escapeHtml(stop.name)}" loading="lazy" referrerPolicy="no-referrer" />
+                        </button>
+                        <button
+                          type="button"
+                          class="media-fav-btn ${isFav ? 'is-fav' : ''}"
+                          data-toggle-fav="${escapeHtml(m.key)}"
+                          aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}"
+                          aria-pressed="${String(isFav)}"
+                        >
+                          ${isFav ? '♥' : '♡'}
+                        </button>
+                      </div>
+                      <figcaption class="media-caption">
+                        <span class="media-caption-text">${escapeHtml(mediaStory.story || stop.name)}</span>
+                        <button type="button" class="btn-mini btn-mini-ghost" data-open-photo="${photoIndex}" style="padding:0.15rem 0.55rem; font-size:0.74rem;">
+                          View
+                        </button>
+                      </figcaption>
+                    </figure>
+                  `;
+                })
+                .join('');
+
+              return `
+                <section class="stop-block ${isCollapsed ? 'is-collapsed' : ''}" id="stop-${escapeHtml(stop.key)}">
+                  <div class="stop-head">
+                    <button
+                      type="button"
+                      class="stop-toggle-btn"
+                      data-toggle-folder="${escapeHtml(stop.key)}"
+                      aria-expanded="${String(!isCollapsed)}"
+                    >
+                      <span class="folder-chevron" aria-hidden="true">▾</span>
+                      <h3 class="stop-title">${escapeHtml(stopInfo.title || stop.name)}</h3>
+                      <span class="stop-count-text">· ${stop.media.length} ${stop.media.length === 1 ? 'photo' : 'photos'}</span>
+                    </button>
+
+                    <button type="button" class="btn-mini" data-edit-story="${escapeHtml(stop.key)}" data-default-title="${escapeHtml(stop.name)}">
+                      ${stopInfo.hasCustom ? 'Edit Folder Note' : '+ Add Folder Note'}
+                    </button>
+                  </div>
+
+                  <div class="stop-body">
+                    ${editingKey === stop.key
+                      ? renderEditor(stop.key, stopInfo.title || stop.name, stopInfo.story, {
+                          showTitle: true,
+                          placeholder: `Write your memories from the ${stop.name} folder...`,
+                        })
+                      : `<p class="stop-story ${stopInfo.hasCustom ? '' : 'is-placeholder'}">${escapeHtml(
+                          stopInfo.story || `Folder: ${day.dayName} / ${stop.name} — click "+ Add Folder Note" to share what happened here.`
+                        )}</p>`}
+
+                    <div class="media-grid">${mediaHtml}</div>
+                  </div>
+                </section>
+              `;
+            })
+            .join('');
+
+          return `
+            <article class="day-chapter" data-accent="${accent}" id="${escapeHtml(day.dayName.replace(/\s+/g, '-'))}">
+              <div class="day-chapter-head">
+                <div style="flex:1; min-width:260px;">
+                  <p class="day-kicker">${escapeHtml(day.dayName)} · ${day.stops.length} ${day.stops.length === 1 ? 'folder' : 'folders'} · ${totalItems} items</p>
+                  <h2 class="day-title">${escapeHtml(dayInfo.title)}</h2>
+
+                  <div class="day-summary-box">
+                    <p class="day-summary-label">Day Summary</p>
+                    ${editingKey === day.key
+                      ? renderEditor(day.key, dayInfo.title, dayInfo.story, {
+                          showTitle: true,
+                          placeholder: `Write a summary for ${day.dayName}...`,
+                        })
+                      : `<p class="day-story">${escapeHtml(dayInfo.story)}</p>`}
+                  </div>
+
+                  <div class="day-route-bar" aria-label="Folders in ${escapeHtml(day.dayName)}">
+                    ${routeChips}
+                  </div>
+                </div>
+
+                <button type="button" class="btn-mini" data-edit-story="${escapeHtml(day.key)}" data-default-title="${escapeHtml(day.dayName)}">
+                  Edit Day Summary
+                </button>
+              </div>
+
+              <div class="stops-stack">${stopsHtml}</div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderLightbox(editingCaption = false) {
+      if (currentLightboxIdx < 0 || currentLightboxIdx >= flatPhotos.length) return;
+      const item = flatPhotos[currentLightboxIdx];
+      const cap = getStory(item.key, `${item.dayName} · ${item.stopName}`, '');
+      const isFav = favorites.has(item.key);
+
+      document.getElementById('lightbox-location').textContent = `${item.dayName} / ${item.stopName}`;
+      document.getElementById('lightbox-title').textContent = `${item.stopName} (${currentLightboxIdx + 1} / ${flatPhotos.length})`;
+
+      const favBtn = document.getElementById('lightbox-fav-btn');
+      favBtn.textContent = isFav ? '♥ Favorited' : '♡ Favorite';
+      favBtn.classList.toggle('btn-soft', isFav);
+
+      const stage = document.getElementById('lightbox-stage');
+      stage.classList.remove('is-zoomed');
+      document.getElementById('lightbox-zoom-btn').textContent = 'Zoom';
+
+      const img = document.getElementById('lightbox-img');
+      img.src = item.url;
+      img.alt = `${item.dayName} - ${item.stopName}`;
+
+      document.getElementById('lightbox-strip').innerHTML = flatPhotos
+        .map(
+          (p, i) => `
+          <button
+            type="button"
+            class="lightbox-strip-btn ${i === currentLightboxIdx ? 'is-active' : ''}"
+            data-jump-lightbox="${i}"
+            aria-label="View photo ${i + 1}"
+          >
+            <img src="${escapeHtml(p.url)}" alt="" loading="lazy" referrerPolicy="no-referrer" />
+          </button>`
+        )
+        .join('');
+
+      const storyEl = document.getElementById('lightbox-story');
+      storyEl.textContent = cap.story || 'No caption yet — click "Edit Caption" to add the story behind this shot.';
+
+      const editorSlot = document.getElementById('lightbox-editor-slot');
+      editorSlot.innerHTML = editingCaption
+        ? `
+          <form class="story-editor" id="lightbox-caption-form" style="margin:0;">
+            <textarea name="story" placeholder="What happened in this photo?">${escapeHtml(cap.story)}</textarea>
+            <div class="story-editor-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Save Caption</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="lightbox-cancel-edit">Cancel</button>
+            </div>
+          </form>
+        `
+        : '';
+    }
+
+    function openLightbox(index, triggerEl) {
+      currentLightboxIdx = index;
+      lastFocusedEl = triggerEl || document.activeElement;
+      renderLightbox(false);
+      const backdrop = document.getElementById('lightbox-backdrop');
+      backdrop.hidden = false;
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lightbox-dialog').focus();
+    }
+
+    function closeLightbox() {
+      const backdrop = document.getElementById('lightbox-backdrop');
+      backdrop.hidden = true;
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function render() {
+      if (!tourData) return;
+      const visibleDays = getVisibleDays();
+      flatPhotos = collectVisiblePhotos(visibleDays);
+      renderIntro();
+      renderFilters();
+      renderSlideshow(flatPhotos);
+      renderChapters(visibleDays);
+    }
+
+    // Mobile Nav Toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    navToggle?.addEventListener('click', () => {
+      const isOpen = primaryNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.getElementById('edit-intro-btn').addEventListener('click', () => {
+      editingKey = editingKey === 'intro' ? null : 'intro';
+      render();
+    });
+
+    document.getElementById('start-slideshow-btn').addEventListener('click', () => {
+      viewMode = 'slideshow';
+      slideIndex = 0;
+      slidePlaying = true;
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        if (flatPhotos.length > 0) {
+          slideIndex = (slideIndex + 1) % flatPhotos.length;
+          renderSlideshow(flatPhotos);
+        }
+      }, 3600);
+      render();
+      document.getElementById('slideshow-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('day-filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-day-filter]');
+      if (!btn) return;
+      activeDay = btn.dataset.dayFilter;
+      editingKey = null;
+      slideIndex = 0;
+      render();
+    });
+
+    document.getElementById('tour-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      slideIndex = 0;
+      render();
+    });
+
+    document.getElementById('fav-filter-btn').addEventListener('click', () => {
+      favoritesOnly = !favoritesOnly;
+      slideIndex = 0;
+      render();
+    });
+
+    document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.viewMode;
+        if (viewMode !== 'slideshow') stopSlideshowTimer();
+        render();
+      });
+    });
+
+    document.getElementById('expand-all-btn').addEventListener('click', () => {
+      collapsedFolders.clear();
+      render();
+    });
+
+    document.getElementById('collapse-all-btn').addEventListener('click', () => {
+      for (const day of tourData?.days || []) {
+        for (const stop of day.stops) {
+          collapsedFolders.add(stop.key);
+        }
+      }
+      render();
+    });
+
+    document.addEventListener('click', (e) => {
+      const toggleFolderBtn = e.target.closest('[data-toggle-folder]');
+      if (toggleFolderBtn) {
+        const key = toggleFolderBtn.dataset.toggleFolder;
+        if (collapsedFolders.has(key)) collapsedFolders.delete(key);
+        else collapsedFolders.add(key);
+        render();
+        return;
+      }
+
+      const jumpStopBtn = e.target.closest('[data-jump-stop]');
+      if (jumpStopBtn) {
+        const key = jumpStopBtn.dataset.jumpStop;
+        collapsedFolders.delete(key);
+        render();
+        requestAnimationFrame(() => {
+          const el = document.getElementById(`stop-${key}`);
+          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        return;
+      }
+
+      const favBtn = e.target.closest('[data-toggle-fav]');
+      if (favBtn) {
+        toggleFavorite(favBtn.dataset.toggleFav);
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit-story]');
+      if (editBtn) {
+        const key = editBtn.dataset.editStory;
+        editingKey = editingKey === key ? null : key;
+        render();
+        return;
+      }
+
+      if (e.target.closest('[data-cancel-edit]')) {
+        editingKey = null;
+        render();
+        return;
+      }
+
+      const photoBtn = e.target.closest('[data-open-photo]');
+      if (photoBtn) {
+        openLightbox(Number(photoBtn.dataset.openPhoto), photoBtn);
+        return;
+      }
+
+      const jumpLbBtn = e.target.closest('[data-jump-lightbox]');
+      if (jumpLbBtn) {
+        currentLightboxIdx = Number(jumpLbBtn.dataset.jumpLightbox);
+        renderLightbox(false);
+        return;
+      }
+
+      if (e.target.id === 'slide-prev-btn') {
+        stopSlideshowTimer();
+        slideIndex = (slideIndex - 1 + flatPhotos.length) % Math.max(1, flatPhotos.length);
+        renderSlideshow(flatPhotos);
+        return;
+      }
+
+      if (e.target.id === 'slide-next-btn') {
+        stopSlideshowTimer();
+        slideIndex = (slideIndex + 1) % Math.max(1, flatPhotos.length);
+        renderSlideshow(flatPhotos);
+        return;
+      }
+
+      if (e.target.id === 'slide-play-btn') {
+        if (slidePlaying) {
+          stopSlideshowTimer();
+          renderSlideshow(flatPhotos);
+        } else {
+          slidePlaying = true;
+          clearInterval(slideTimer);
+          slideTimer = setInterval(() => {
+            if (flatPhotos.length > 0) {
+              slideIndex = (slideIndex + 1) % flatPhotos.length;
+              renderSlideshow(flatPhotos);
+            }
+          }, 3600);
+          renderSlideshow(flatPhotos);
+        }
+      }
+    });
+
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest('[data-story-form]');
+      if (form) {
+        e.preventDefault();
+        const fd = new FormData(form);
+        try {
+          await saveStory(form.dataset.storyForm, fd.get('title'), fd.get('story'));
+        } catch (err) {
+          showToast(err.message);
+        }
+        return;
+      }
+
+      if (e.target.id === 'lightbox-caption-form') {
+        e.preventDefault();
+        const item = flatPhotos[currentLightboxIdx];
+        if (!item) return;
+        const fd = new FormData(e.target);
+        try {
+          await saveStory(item.key, `${item.dayName} · ${item.stopName}`, fd.get('story'));
+          renderLightbox(false);
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+    });
+
+    document.getElementById('lightbox-fav-btn').addEventListener('click', () => {
+      const item = flatPhotos[currentLightboxIdx];
+      if (item) toggleFavorite(item.key);
+    });
+
+    document.getElementById('lightbox-zoom-btn').addEventListener('click', () => {
+      const stage = document.getElementById('lightbox-stage');
+      const zoomed = stage.classList.toggle('is-zoomed');
+      document.getElementById('lightbox-zoom-btn').textContent = zoomed ? 'Fit' : 'Zoom';
+    });
+
+    document.getElementById('lightbox-edit-btn').addEventListener('click', () => renderLightbox(true));
+    document.getElementById('lightbox-editor-slot').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-cancel-edit') renderLightbox(false);
+    });
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-backdrop') closeLightbox();
+    });
+    document.getElementById('lightbox-prev').addEventListener('click', () => {
+      if (flatPhotos.length === 0) return;
+      currentLightboxIdx = (currentLightboxIdx - 1 + flatPhotos.length) % flatPhotos.length;
+      renderLightbox(false);
+    });
+    document.getElementById('lightbox-next').addEventListener('click', () => {
+      if (flatPhotos.length === 0) return;
+      currentLightboxIdx = (currentLightboxIdx + 1) % flatPhotos.length;
+      renderLightbox(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const backdrop = document.getElementById('lightbox-backdrop');
+      if (backdrop.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lightbox-prev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lightbox-next').click();
+    });
+
+    tourData = await fetchTour();
+    render();
+  </script>
+</body>
+</html>

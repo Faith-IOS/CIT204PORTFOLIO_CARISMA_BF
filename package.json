@@ -1,0 +1,20 @@
+{
+  "name": "bsit-open-source-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website for Open Source Programming showcasing BSIT database and systems projects.",
+  "main": "portfolio-dashboard/server.js",
+  "scripts": {
+    "start": "node portfolio-dashboard/server.js",
+    "dev": "node portfolio-dashboard/server.js",
+    "build": "node --check portfolio-dashboard/server.js portfolio-dashboard/src/db/database.js portfolio-dashboard/src/db/api.js",
+    "lint": "node --check portfolio-dashboard/server.js portfolio-dashboard/src/db/database.js portfolio-dashboard/src/db/api.js portfolio-dashboard/src/main.js portfolio-dashboard/src/data/projects.js portfolio-dashboard/src/components/projectCard.js portfolio-dashboard/src/components/projectModal.js portfolio-dashboard/src/utils/dom.js portfolio-dashboard/apps/app-shell.js portfolio/main.js"
+  },
+  "keywords": [
+    "portfolio",
+    "open-source",
+    "bsit",
+    "database",
+    "sqlite"
+  ],
+  "license": "MIT"
+}

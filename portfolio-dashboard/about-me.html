@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Get to know Beverly Faith P. Carisma — hobbies, favorites, Q&A, and personal goals." />
+  <title>About Me · Beverly Faith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="stylesheet" href="./src/styles/about-me.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to personal corner</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Beverly Faith Portfolio Home">
+        Beverly Faith
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="./index.html#projects" class="nav-link">Projects</a>
+        <a href="./cebu-tour.html" class="nav-link">Cebu Tour</a>
+        <a href="./about-me.html" class="nav-link is-active">About Me</a>
+        <a href="./index.html#contact" class="nav-link">Contacts</a>
+      </nav>
+
+      <div class="nav-cta-wrap">
+        <a href="./index.html#projects" class="btn btn-primary btn-sm">View Projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Personal Intro Hero -->
+    <section class="personal-hero" aria-labelledby="personal-title">
+      <div class="container personal-hero-grid">
+        <div class="personal-card" id="personal-hero-card" data-mood="lavender">
+          <p class="section-kicker kicker-blush">Personal Corner · Get to Know Me</p>
+          <h1 id="personal-title" class="hero-title">
+            Hi, I'm Beverly Faith P. Carisma.
+          </h1>
+          <p class="about-bio">
+            I'm a BSIT student who loves blending thoughtful design with practical code. Outside of schoolwork and
+            building web projects, I'm someone who enjoys slow mornings, pastel aesthetics, capturing travel memories,
+            curating playlists, and learning little things that make everyday life brighter.
+          </p>
+          <p class="personal-facts-line">
+            BSIT Student · Iloilo, Philippines · Pastel Aesthetics · Lifelong Learner
+          </p>
+
+          <div class="hero-actions">
+            <a href="#favorites" class="btn btn-primary">My Favorites</a>
+            <a href="#qa" class="btn btn-soft">Flip Q&amp;A Cards</a>
+            <a href="./cebu-tour.html" class="btn btn-sky">Cebu Tour Memories</a>
+          </div>
+
+          <div class="mood-switcher" role="group" aria-label="Change card pastel mood">
+            <span class="mood-label">Card Mood:</span>
+            <button type="button" class="mood-btn is-active" data-mood-pick="lavender">Lavender</button>
+            <button type="button" class="mood-btn" data-mood-pick="blush">Blush</button>
+            <button type="button" class="mood-btn" data-mood-pick="sage">Sage</button>
+            <button type="button" class="mood-btn" data-mood-pick="peach">Peach</button>
+            <button type="button" class="mood-btn" data-mood-pick="sky">Sky</button>
+          </div>
+        </div>
+
+        <div class="portrait-column">
+          <div class="portrait-frame-wrap">
+            <div class="portrait-aura portrait-aura-1" aria-hidden="true"></div>
+            <div class="portrait-aura portrait-aura-2" aria-hidden="true"></div>
+            <figure class="portrait-frame">
+              <img id="profile-photo" src="./assets/profile.jpg" data-placeholder="./assets/profile.jpg"
+                alt="Portrait of Beverly Faith P. Carisma" class="portrait-img" referrerPolicy="no-referrer" />
+              <figcaption class="portrait-caption">
+                <span>Beverly Faith · Personal Space</span>
+                <div class="portrait-controls">
+                  <label for="photo-preview-input" class="btn-mini">Change Photo</label>
+                  <input id="photo-preview-input" type="file" accept="image/*" class="sr-only" />
+                  <button type="button" id="photo-reset-btn" class="btn-mini btn-mini-ghost" hidden>Reset</button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies & Interests -->
+    <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker kicker-lavender">What I Enjoy</p>
+          <h2 id="hobbies-title" class="section-title">Hobbies &amp; Creative Pastimes</h2>
+          <p class="section-desc">
+            Click any hobby card below to read more about what I enjoy doing in my free time.
+          </p>
+        </div>
+
+        <div class="hobbies-grid" id="hobbies-grid"></div>
+        <div class="hobby-detail-panel" id="hobby-detail-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Favorites Shelf -->
+    <section class="section" id="favorites" aria-labelledby="favorites-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker kicker-peach">Curated Shelf</p>
+          <h2 id="favorites-title" class="section-title">My Favorites</h2>
+          <p class="section-desc">
+            Filter through my favorite drinks, colors, music, and tools — or add your own favorite items below.
+          </p>
+        </div>
+
+        <div class="faves-toolbar">
+          <div class="filter-pills" id="fave-filters" role="group" aria-label="Filter favorites by category"></div>
+          <button type="button" class="btn-mini btn-mini-ghost" id="reset-faves-btn">Reset Favorites</button>
+        </div>
+
+        <div class="faves-grid" id="faves-grid" aria-live="polite"></div>
+
+        <form class="add-fave-form" id="add-fave-form">
+          <div>
+            <label for="fave-title-input">Favorite Item</label>
+            <input id="fave-title-input" type="text" required placeholder="e.g., Iced Caramel Macchiato" />
+          </div>
+          <div>
+            <label for="fave-cat-input">Category</label>
+            <select id="fave-cat-input">
+              <option value="Food & Drinks">Food &amp; Drinks</option>
+              <option value="Colors & Style">Colors &amp; Style</option>
+              <option value="Music & Comfort">Music &amp; Comfort</option>
+              <option value="Tech & Tools">Tech &amp; Tools</option>
+            </select>
+          </div>
+          <div>
+            <label for="fave-note-input">Why I Love It</label>
+            <input id="fave-note-input" type="text" required placeholder="e.g., My go-to pick-me-up before coding" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">+ Add Favorite</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Interactive Flip Q&A -->
+    <section class="section" id="qa" aria-labelledby="qa-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker kicker-sky">Quick Q&amp;A</p>
+          <h2 id="qa-title" class="section-title">Get to Know Me</h2>
+          <p class="section-desc">
+            Tap or click any card to flip it over and see my answer!
+          </p>
+        </div>
+
+        <div class="qa-grid" id="qa-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Bucket List & Goals -->
+    <section class="section" id="goals" aria-labelledby="goals-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker kicker-sage">Looking Ahead</p>
+          <h2 id="goals-title" class="section-title">Personal Goals &amp; Bucket List</h2>
+          <p class="section-desc">
+            Check off milestones or add new goals to track along my BSIT journey and beyond.
+          </p>
+        </div>
+
+        <div class="goals-shell">
+          <div class="goals-progress-head">
+            <span id="goals-progress-text">0 of 0 completed</span>
+            <span id="goals-progress-pct" style="font-variant-numeric:tabular-nums;">0%</span>
+          </div>
+          <div class="goals-progress-track" aria-hidden="true">
+            <div class="goals-progress-fill" id="goals-progress-fill" style="width:0%"></div>
+          </div>
+
+          <div class="goals-list" id="goals-list"></div>
+
+          <form class="goal-add-form" id="goal-add-form">
+            <label for="goal-new-input" class="sr-only">Add a new personal goal</label>
+            <input id="goal-new-input" type="text" required placeholder="Add a new goal or bucket list item..." />
+            <button type="submit" class="btn btn-primary btn-sm">+ Add Goal</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Beverly Faith P. Carisma · Personal Corner</p>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#projects">Projects</a>
+        <a href="./cebu-tour.html">Cebu Tour</a>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { escapeHtml } from './src/utils/dom.js';
+
+    const HOBBIES = [
+      {
+        id: 'ui-design',
+        icon: '🎨',
+        accent: 'lavender',
+        title: 'UI & Aesthetic Design',
+        short: 'Creative layouts and color palettes — honestly, it all depends on my mood!',
+        detail: 'My design style depends on my mood—some days I feel like soft pastel cream and lavender, and other days I switch things up with bright, playful, or sleek minimalist vibes.',
+      },
+      {
+        id: 'coding',
+        icon: '💻',
+        accent: 'sky',
+        title: 'Building Mini Web Projects',
+        short: 'Turning class ideas into practical web apps and interactive pages.',
+        detail: 'Nothing beats the feeling of taking a rough idea on paper and turning it into a working page you can click through and share with friends.',
+      },
+      {
+        id: 'manga-reading',
+        icon: '📖',
+        accent: 'peach',
+        title: 'Reading Manga, Manhwa & Manhua',
+        short: 'Binge-reading favorite chapters, fantasy arcs, and illustrated stories.',
+        detail: 'I love getting lost in manga, manhwa, and manhua—following captivating art styles, cliffhanger chapters, and comfort series whenever I want to relax.',
+      },
+      {
+        id: 'gaming',
+        icon: '🎮',
+        accent: 'sage',
+        title: 'Cozy & Casual Gaming',
+        short: 'Unwinding with quick arcade games, puzzles, and relaxing story games.',
+        detail: 'I enjoy light, fun games—especially retro pixel games like Flappy Bird—when taking short breaks between study sessions.',
+      },
+      {
+        id: 'music',
+        icon: '🎧',
+        accent: 'blush',
+        title: 'Music & Study Playlists',
+        short: 'Curating lo-fi beats, acoustic tracks, and feel-good pop for focus.',
+        detail: 'A good playlist immediately sets the mood whether I am debugging code late at night or organizing project documentation.',
+      },
+      {
+        id: 'anime',
+        icon: '🌸',
+        accent: 'butter',
+        title: 'Watching Anime',
+        short: 'Catching up on seasonal anime, comfort shows, and emotional storylines.',
+        detail: 'From action-packed shonen and cozy slice-of-life to beautifully animated films, watching anime is one of my favorite ways to recharge and get inspired.',
+      },
+      {
+        id: 'streams',
+        icon: '📺',
+        accent: 'lavender',
+        title: 'K-Pop Idols, VTubers & Gaming Streams',
+        short: 'Watching livestreams, variety clips, and chill gaming broadcasts.',
+        detail: 'I love tuning into K-pop idol livestreams, VTuber collabs, and gaming streamers—they always bring great energy, laughs, and cozy company while I study or unwind.',
+      },
+    ];
+
+    const DEFAULT_FAVES = [
+      { id: 'f1', title: 'Iced Matcha Latte', category: 'Food & Drinks', accent: 'sage', note: 'My favorite comforting drink during long study and design sessions.' },
+      { id: 'f2', title: 'Pastel Lavender & Blush', category: 'Colors & Style', accent: 'lavender', note: 'Soft, calming colors that always inspire my personal aesthetic.' },
+      { id: 'f3', title: 'Cozy Lo-fi & Indie Pop', category: 'Music & Comfort', accent: 'blush', note: 'Perfect background music for sketching layouts and writing code.' },
+      { id: 'f4', title: 'Sweet Pastries & Cafes', category: 'Food & Drinks', accent: 'peach', note: 'Croissants, cakes, and quiet cafe corners with natural light.' },
+      { id: 'f5', title: 'Clean Minimalist Notebooks', category: 'Colors & Style', accent: 'butter', note: 'Stationery, stickers, and neat layouts for jotting down ideas.' },
+      { id: 'f6', title: 'VS Code & CSS Styling', category: 'Tech & Tools', accent: 'sky', note: 'Polishing spacing, smooth hover states, and responsive grids.' },
+    ];
+
+    const QA_ITEMS = [
+      { accent: 'lavender', q: 'Morning person or night owl?', a: 'A little bit of both, though quiet late evenings with a warm drink and music are when my best design ideas flow!' },
+      { accent: 'blush', q: 'Favorite way to unwind?', a: 'Browsing aesthetic inspiration, listening to feel-good playlists, or looking back at travel photos with friends.' },
+      { accent: 'sage', q: 'Why did I choose BSIT?', a: 'I love how technology lets you build something genuinely helpful from scratch while still leaving room for creativity and design.' },
+      { accent: 'peach', q: 'Best memory from the Cebu Tour?', a: 'Seeing the night skyline at TOPS Cebu, touring real tech companies, and laughing with classmates at every stop.' },
+      { accent: 'sky', q: 'Go-to study snack?', a: 'Anything sweet paired with iced coffee or matcha to keep the energy up while finishing a project.' },
+      { accent: 'butter', q: 'One goal I am proud of?', a: 'Continuously growing more confident in both frontend design and building complete systems step by step.' },
+    ];
+
+    const DEFAULT_GOALS = [
+      { id: 'g1', text: 'Document all BSIT systems and projects in one clean portfolio', done: true },
+      { id: 'g2', text: 'Organize and write stories for our Cebu Educational Tour folders', done: true },
+      { id: 'g3', text: 'Keep improving my UI/UX and responsive web design skills', done: false },
+      { id: 'g4', text: 'Graduate BSIT with confidence and meaningful real-world projects', done: false },
+      { id: 'g5', text: 'Travel to more scenic spots and build a bigger photo journal', done: false },
+    ];
+
+    const FAVES_STORAGE = 'bf_personal_faves_v1';
+    const GOALS_STORAGE = 'bf_personal_goals_v1';
+    const MOOD_STORAGE = 'bf_personal_mood_v1';
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    let selectedHobbyId = HOBBIES[0].id;
+    let activeFaveCat = 'All';
+    let favorites = loadJson(FAVES_STORAGE, DEFAULT_FAVES);
+    let goals = loadJson(GOALS_STORAGE, DEFAULT_GOALS);
+    let flippedQa = new Set();
+
+    // Mobile nav
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    navToggle?.addEventListener('click', () => {
+      const open = primaryNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // Mood switcher
+    const heroCard = document.getElementById('personal-hero-card');
+    function applyMood(mood) {
+      heroCard.dataset.mood = mood;
+      document.querySelectorAll('[data-mood-pick]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.moodPick === mood);
+      });
+      saveJson(MOOD_STORAGE, mood);
+    }
+    applyMood(loadJson(MOOD_STORAGE, 'lavender'));
+
+    document.querySelectorAll('[data-mood-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => applyMood(btn.dataset.moodPick));
+    });
+
+    // Local portrait preview
+    const photoInput = document.getElementById('photo-preview-input');
+    const photoImg = document.getElementById('profile-photo');
+    const photoReset = document.getElementById('photo-reset-btn');
+    let objUrl = null;
+    photoInput?.addEventListener('change', () => {
+      const file = photoInput.files?.[0];
+      if (!file) return;
+      if (objUrl) URL.revokeObjectURL(objUrl);
+      objUrl = URL.createObjectURL(file);
+      photoImg.src = objUrl;
+      photoReset.hidden = false;
+    });
+    photoReset?.addEventListener('click', () => {
+      if (objUrl) URL.revokeObjectURL(objUrl);
+      objUrl = null;
+      photoImg.src = photoImg.dataset.placeholder;
+      photoInput.value = '';
+      photoReset.hidden = true;
+    });
+
+    // Hobbies
+    function renderHobbies() {
+      const grid = document.getElementById('hobbies-grid');
+      grid.innerHTML = HOBBIES.map((h) => `
+        <button type="button" class="hobby-card ${h.id === selectedHobbyId ? 'is-selected' : ''}" data-select-hobby="${escapeHtml(h.id)}">
+          <div class="hobby-icon-box accent-${escapeHtml(h.accent)}" aria-hidden="true">${h.icon}</div>
+          <h3 class="hobby-title">${escapeHtml(h.title)}</h3>
+          <p class="hobby-desc">${escapeHtml(h.short)}</p>
+        </button>
+      `).join('');
+
+      const active = HOBBIES.find((h) => h.id === selectedHobbyId) || HOBBIES[0];
+      document.getElementById('hobby-detail-panel').innerHTML = `
+        <div>
+          <p class="section-kicker kicker-${escapeHtml(active.accent)}" style="margin-bottom:0.2rem;">${escapeHtml(active.title)}</p>
+          <p style="margin:0; color:var(--ink-secondary); font-size:0.95rem;">${escapeHtml(active.detail)}</p>
+        </div>
+      `;
+    }
+
+    document.getElementById('hobbies-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-select-hobby]');
+      if (!btn) return;
+      selectedHobbyId = btn.dataset.selectHobby;
+      renderHobbies();
+    });
+
+    // Favorites
+    const FAVE_CATS = ['All', 'Food & Drinks', 'Colors & Style', 'Music & Comfort', 'Tech & Tools'];
+    const CAT_ACCENTS = {
+      'Food & Drinks': 'peach',
+      'Colors & Style': 'lavender',
+      'Music & Comfort': 'blush',
+      'Tech & Tools': 'sky',
+    };
+
+    function renderFavorites() {
+      document.getElementById('fave-filters').innerHTML = FAVE_CATS.map((cat) => `
+        <button
+          type="button"
+          class="filter-btn ${activeFaveCat === cat ? 'is-active' : ''}"
+          data-fave-cat="${escapeHtml(cat)}"
+        >
+          ${escapeHtml(cat)}
+        </button>
+      `).join('');
+
+      const list = activeFaveCat === 'All' ? favorites : favorites.filter((f) => f.category === activeFaveCat);
+      const grid = document.getElementById('faves-grid');
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty-state">No favorites in this category yet — add one below!</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map((f) => `
+        <article class="fave-card">
+          <div class="fave-card-head">
+            <span class="fave-cat-text kicker-${escapeHtml(f.accent || 'lavender')}">${escapeHtml(f.category)}</span>
+            <button type="button" class="btn-mini btn-mini-ghost" data-remove-fave="${escapeHtml(f.id)}" aria-label="Remove ${escapeHtml(f.title)}">✕</button>
+          </div>
+          <h3 class="fave-title">${escapeHtml(f.title)}</h3>
+          <p class="fave-note">${escapeHtml(f.note)}</p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('fave-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fave-cat]');
+      if (!btn) return;
+      activeFaveCat = btn.dataset.faveCat;
+      renderFavorites();
+    });
+
+    document.getElementById('faves-grid').addEventListener('click', (e) => {
+      const rmBtn = e.target.closest('[data-remove-fave]');
+      if (!rmBtn) return;
+      favorites = favorites.filter((f) => f.id !== rmBtn.dataset.removeFave);
+      saveJson(FAVES_STORAGE, favorites);
+      renderFavorites();
+    });
+
+    document.getElementById('reset-faves-btn').addEventListener('click', () => {
+      favorites = [...DEFAULT_FAVES];
+      saveJson(FAVES_STORAGE, favorites);
+      activeFaveCat = 'All';
+      renderFavorites();
+    });
+
+    document.getElementById('add-fave-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('fave-title-input').value.trim();
+      const category = document.getElementById('fave-cat-input').value;
+      const note = document.getElementById('fave-note-input').value.trim();
+      if (!title || !note) return;
+      favorites.unshift({
+        id: `custom_${Date.now()}`,
+        title,
+        category,
+        accent: CAT_ACCENTS[category] || 'lavender',
+        note,
+      });
+      saveJson(FAVES_STORAGE, favorites);
+      e.target.reset();
+      renderFavorites();
+    });
+
+    // Q&A Flip Cards
+    function renderQa() {
+      document.getElementById('qa-grid').innerHTML = QA_ITEMS.map((item, idx) => `
+        <button
+          type="button"
+          class="qa-card ${flippedQa.has(idx) ? 'is-flipped' : ''}"
+          data-flip-qa="${idx}"
+          aria-pressed="${String(flippedQa.has(idx))}"
+        >
+          <div class="qa-card-inner">
+            <div class="qa-face qa-front accent-${escapeHtml(item.accent)}">
+              <span class="qa-hint">Question ${idx + 1}</span>
+              <p class="qa-prompt">${escapeHtml(item.q)}</p>
+              <span class="qa-hint">Tap to reveal answer →</span>
+            </div>
+            <div class="qa-face qa-back">
+              <span class="qa-hint">Beverly Faith says:</span>
+              <p class="qa-answer">${escapeHtml(item.a)}</p>
+              <span class="qa-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    document.getElementById('qa-grid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-flip-qa]');
+      if (!card) return;
+      const idx = Number(card.dataset.flipQa);
+      if (flippedQa.has(idx)) flippedQa.delete(idx);
+      else flippedQa.add(idx);
+      renderQa();
+    });
+
+    // Bucket List / Goals
+    function renderGoals() {
+      const doneCount = goals.filter((g) => g.done).length;
+      const pct = goals.length ? Math.round((doneCount / goals.length) * 100) : 0;
+      document.getElementById('goals-progress-text').textContent = `${doneCount} of ${goals.length} completed`;
+      document.getElementById('goals-progress-pct').textContent = `${pct}%`;
+      document.getElementById('goals-progress-fill').style.width = `${pct}%`;
+
+      document.getElementById('goals-list').innerHTML = goals.map((g) => `
+        <div class="goal-item ${g.done ? 'is-done' : ''}">
+          <label class="goal-label">
+            <input type="checkbox" data-toggle-goal="${escapeHtml(g.id)}" ${g.done ? 'checked' : ''} />
+            <span class="goal-text">${escapeHtml(g.text)}</span>
+          </label>
+          <button type="button" class="btn-mini btn-mini-ghost" data-delete-goal="${escapeHtml(g.id)}" aria-label="Remove goal">✕</button>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('goals-list').addEventListener('change', (e) => {
+      const chk = e.target.closest('[data-toggle-goal]');
+      if (!chk) return;
+      goals = goals.map((g) => (g.id === chk.dataset.toggleGoal ? { ...g, done: chk.checked } : g));
+      saveJson(GOALS_STORAGE, goals);
+      renderGoals();
+    });
+
+    document.getElementById('goals-list').addEventListener('click', (e) => {
+      const del = e.target.closest('[data-delete-goal]');
+      if (!del) return;
+      goals = goals.filter((g) => g.id !== del.dataset.deleteGoal);
+      saveJson(GOALS_STORAGE, goals);
+      renderGoals();
+    });
+
+    document.getElementById('goal-add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('goal-new-input');
+      const text = input.value.trim();
+      if (!text) return;
+      goals.push({ id: `goal_${Date.now()}`, text, done: false });
+      saveJson(GOALS_STORAGE, goals);
+      input.value = '';
+      renderGoals();
+    });
+
+    renderHobbies();
+    renderFavorites();
+    renderQa();
+    renderGoals();
+  </script>
+</body>
+</html>
